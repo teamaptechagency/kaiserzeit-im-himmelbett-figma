@@ -48,12 +48,21 @@ for (const [hash, name] of Object.entries(files)) {
 
   const box = maxBox.get(hash) || { w: 1440, h: 1440 };
   const meta = await sharp(input).metadata();
+  // Orientations 5-8 mean the stored pixels are turned a quarter turn, so the
+  // dimensions the page will see are the other way round.
+  const turned = meta.orientation >= 5 && meta.orientation <= 8;
+  const srcW = turned ? meta.height : meta.width;
+  const srcH = turned ? meta.width : meta.height;
   // Cover-fit means the image may be cropped, so scale on the larger ratio.
-  const ratio = Math.max(box.w / meta.width, box.h / meta.height, 0.01);
-  const target = Math.min(Math.ceil(meta.width * ratio * 2), meta.width, CAP);
+  const ratio = Math.max(box.w / srcW, box.h / srcH, 0.01);
+  const target = Math.min(Math.ceil(srcW * ratio * 2), srcW, CAP);
 
   const out = `${hash}.webp`;
   await sharp(input)
+    // Phone photos carry their orientation in EXIF. A browser honours it on the
+    // original JPEG, but re-encoding without applying it first writes the raw
+    // pixels and drops the tag, which lands a portrait shot on its side.
+    .rotate()
     .resize({ width: target, withoutEnlargement: true })
     .webp({ quality: QUALITY })
     .toFile(path.join(SRC, out));
@@ -62,7 +71,7 @@ for (const [hash, name] of Object.entries(files)) {
   written[hash] = out;
   fs.unlinkSync(src);
   const size = fs.statSync(path.join(SRC, out)).size;
-  console.error(`  ${hash.slice(0, 8)}  ${meta.width}x${meta.height} -> ${target}px  ${(input.length / 1048576).toFixed(1)}MB -> ${(size / 1048576).toFixed(2)}MB`);
+  console.error(`  ${hash.slice(0, 8)}  ${srcW}x${srcH} -> ${target}px  ${(input.length / 1048576).toFixed(1)}MB -> ${(size / 1048576).toFixed(2)}MB`);
 }
 
 fs.writeFileSync(path.join(IR, 'images.json'), JSON.stringify(written, null, 1));
