@@ -1,0 +1,66 @@
+[
+ {
+  "url": "index",
+  "title": "KAISERZEIT im Himmelbett"
+ },
+ {
+  "url": "apartments",
+  "title": "Apartments"
+ },
+ {
+  "url": "residenz",
+  "title": "Residenz"
+ },
+ {
+  "url": "nest-am-kanal",
+  "title": "Nest am Kanal"
+ },
+ {
+  "url": "about",
+  "title": "About Us"
+ },
+ {
+  "url": "contact",
+  "title": "Contact"
+ },
+ {
+  "url": "ratings",
+  "title": "Ratings"
+ },
+ {
+  "url": "reviews",
+  "title": "Guest Reviews"
+ },
+ {
+  "url": "booking",
+  "title": "Booking"
+ },
+ {
+  "url": "booking-payment",
+  "title": "Payment"
+ },
+ {
+  "url": "booking-confirmed",
+  "title": "Booking confirmed"
+ },
+ {
+  "url": "booking-signed-in",
+  "title": "Booking"
+ },
+ {
+  "url": "sign-in",
+  "title": "Sign in"
+ },
+ {
+  "url": "sign-up",
+  "title": "Sign up"
+ },
+ {
+  "url": "forgot-password",
+  "title": "Reset password"
+ },
+ {
+  "url": "my-bookings",
+  "title": "Your Bookings"
+ }
+]
