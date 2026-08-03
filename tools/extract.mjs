@@ -314,6 +314,13 @@ function build(node, ctx, ov, ovPath, stack, depth) {
 
 // ---------------------------------------------------------------------------
 
+if (!fs.existsSync(FIG)) {
+  // The .fig is 1 GB and deliberately not in the repo. This only runs when
+  // regenerating from a new design drop, never as part of a deployment.
+  console.error(`design file not found: ${FIG}`);
+  console.error('pass its path as the first argument, e.g. node tools/extract.mjs /path/to/Kaiserzeit.fig');
+  process.exit(1);
+}
 console.error('reading', FIG);
 const { version, doc } = decodeCanvas(readCanvasFromFig(FIG));
 BLOBS = doc.blobs.map(b => Buffer.from(b.bytes));

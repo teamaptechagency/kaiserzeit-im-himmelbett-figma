@@ -5,12 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "node tools/extract.mjs && node tools/assets.mjs && node tools/optimize.mjs && node tools/render.mjs",
+    "generate": "node tools/extract.mjs && node tools/assets.mjs && node tools/optimize.mjs && node tools/render.mjs",
     "check": "node tools/check.mjs",
     "shoot": "node tools/shoot.mjs"
   },
   "dependencies": {
-    "@vercel/blob": "^2.6.1",
+    "@vercel/blob": "^2.6.1"
+  },
+  "devDependencies": {
     "sharp": "^0.35.3"
   }
 }

@@ -11,17 +11,17 @@ real URL — with everything they change coming back into this repo.
 
 ## The one rule
 
-**The generated files under `public/` are never hand-edited.** Re-run the build
-and they are replaced wholesale. Every client change is an *override* applied at
+**The generated files under `public/` are never hand-edited.** Re-run `npm run
+generate` and they are replaced wholesale. Every client change is an *override* applied at
 runtime and stored server-side, so a new drop from the designer is a rebuild
 rather than a merge, and the client's work is never entangled with markup.
 
 ---
 
-## Building from the .fig
+## Regenerating from the .fig
 
 ```bash
-npm install && npm run build
+npm install && npm run generate
 ```
 
 Four steps, each runnable on its own:
@@ -38,7 +38,7 @@ which is `fig-kiwi` — a kiwi-encoded document behind a schema block. In curren
 files the document block is **zstd**, not deflate, which is where parsers that
 assume deflate stop.
 
-Assets: 218 MB of camera-resolution originals become **8.3 MB** of WebP, and a
+Assets: 218 MB of camera-resolution originals become **8.8 MB** of WebP, and a
 24 MB 4K hero clip becomes **2.0 MB** of 1080p H.264. `optimize.mjs` needs
 `ffmpeg` for the video; without it the clip ships unchanged and everything else
 still works.
@@ -153,6 +153,11 @@ in a real page and prints the result.
 3. Add an environment variable **`EDIT_KEY`** — any passphrase. It is the only
    thing between the internet and the upload endpoint.
 4. Deploy.
+
+There is **no build step**. The site in `public/` is generated and committed, so
+Vercel installs `@vercel/blob` and publishes the folder. `npm run generate` is
+deliberately not called `build`: Vercel runs a script by that name automatically,
+and this one needs the 1 GB `.fig`, which is not in the repo.
 
 Three serverless functions (`state`, `upload`, `content`), well inside the Hobby
 plan's twelve-function cap. Adding an environment variable does not affect the
