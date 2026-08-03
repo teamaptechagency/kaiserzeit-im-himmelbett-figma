@@ -214,6 +214,9 @@ function render(n, parentLayout, ctx, isRoot) {
   const el = ctx.nextId();
   const c = cls(decls);
   const attrs = [c && `class="${c}"`, `data-kz-el="${el}"`].filter(Boolean);
+  // The design places the WhatsApp button once, partway down the hero, so it
+  // scrolls away. Tag it so the stylesheet can pin it to the corner instead.
+  if (/^Button_Floating/i.test(n.name || '')) attrs.push('data-kz-role="float"');
 
   let tag = 'div';
   let inner = '';
@@ -337,6 +340,16 @@ img,video,svg{display:block;max-width:none}
 .kz-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .kz-viewport{position:relative;width:var(--kz-w);height:var(--kz-h);margin:0 auto;transform-origin:top center}
 .kz-viewport>[data-kz-el]{position:relative}
+/* The WhatsApp button follows the page instead of sitting where the design
+   parked it, and loses its drop shadow so it reads flat against the photo. */
+[data-kz-role="float"]{
+  position:fixed !important;
+  left:auto !important; top:auto !important;
+  right:28px; bottom:28px;
+  z-index:900;
+  box-shadow:none !important;
+}
+@media (max-width:899px){ [data-kz-role="float"]{right:16px;bottom:16px} }
 [data-form="mobile"]{display:none}
 /* Only swap to the phone design on pages the designer drew one for; the rest
    keep the desktop screen, scaled down, rather than going blank. */

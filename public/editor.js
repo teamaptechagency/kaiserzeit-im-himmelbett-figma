@@ -379,9 +379,12 @@
   var notes = document.createElement('script');
   notes.src = '/notes.js';
   notes.addEventListener('load', function () {
-    if (window.KZNotes) window.KZNotes.onCount(function (n) {
+    if (!window.KZNotes) return;
+    window.KZNotes.onCount(function (n) {
       notesButton.textContent = t('notes') + (n ? ' (' + n + ')' : '');
     });
+    // Someone who came in through "Add comment" wants to be commenting already.
+    if (KZ.startMode) { setMode(KZ.startMode); KZ.startMode = null; }
   });
   document.body.appendChild(notes);
 })();
